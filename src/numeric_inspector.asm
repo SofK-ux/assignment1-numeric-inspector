@@ -29,13 +29,13 @@ main:
     mov rbp, rsp
     movzx rax, byte [byte_value]
     movzx rbx, word [word_value]
-    mov rcx, [dword_value]
+    mov ecx, [dword_value]
     mov rdx, [qword_value]
     mov rsi, [first_number]
     mov rdi, [second_number]
     mov [byte_stored], rax
     mov [word_stored], rbx
-    mov [dword_stored], rcx
+    mov [dword_stored], ecx
     mov [qword_stored], rdx
     mov [num1_stored], rsi
     mov [num2_stored], rdi
