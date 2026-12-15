@@ -15,11 +15,18 @@ section .bss
    qword_stored resq 1
    num1_stored  resq 1
    num2_stored  resq 1
+   
+   sum          resq 1
+   subs         resq 1
+   mult         resq 1
+   quot         resq 1
+   rem          resq 1
+   signed_op    resq 1
 
 section .text
 global main
 main:
-    mov rbp, rsp; for correct debugging
+    mov rbp, rsp
     movzx rax, byte [byte_value]
     movzx rbx, word [word_value]
     mov rcx, [dword_value]
@@ -32,5 +39,23 @@ main:
     mov [qword_stored], rdx
     mov [num1_stored], rsi
     mov [num2_stored], rdi
+    
+    add rsi, rdi             ; addition
+    mov [sum], rsi
+    mov rbx, [first_number]  ; subtraction
+    sub rbx, rdi
+    mov [subs], rbx
+    mov rcx, [first_number]  ; multiplication
+    imul rcx, rdi
+    mov [mult], rcx
+    xor rdx, rdx             ; unsigned division
+    mov rax, [first_number]
+    div rdi
+    mov [quot], rax
+    mov [rem], rdx
+    mov rax, [signed_number] ; signed operation
+    add rax, rdi
+    mov [signed_op], rax
+    
     xor rax, rax
     ret
